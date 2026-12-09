@@ -10,6 +10,30 @@ authenticated Quantinuum Nexus account.
 
 ---
 
+## Stage 0 — Re-examine L28R_TMP (highest value per unit effort)
+
+Run this before anything else; it is cheap and it can invalidate the rest.
+
+`scripts/analyze_basis_sensitivity.py` shows that the whole basis-set drift in
+D originates in the L28R pair and is dominated by L28R_TMP. That system is also
+nearly non-binding (-0.0048 Ha at the primary level, ~30x smaller than either
+WT system) and is the only SCF convergence outlier (23 cycles for its sto-3g
+environment, against 10-14 everywhere else).
+
+```bash
+python scripts/analyze_basis_sensitivity.py     # reproduce the decomposition
+```
+
+Then re-run L28R_TMP from independent SCF starting guesses and at a larger
+basis. If its interaction energy moves substantially, D moves with it and the
+headline direction must be re-established. If it holds, the result is far
+stronger than it is today, because the single largest source of doubt is
+removed.
+
+Do not treat agreement with the hypothesis as confirmation here. The
+hypothesis predicts weak L28R/TMP binding, which is exactly why a numerical
+artifact in that direction would be easy to miss.
+
 ## Stage 1 — Rebuild the structures (required by everything else)
 
 ```bash

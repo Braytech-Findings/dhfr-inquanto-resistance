@@ -75,3 +75,20 @@ def test_level_table_computes_complete_level():
     table = level_table(frame)
     assert table["complete"].all()
     assert table["D_hartree"].iloc[0] == -0.5
+
+
+def test_d_sign_decomposition_matches_contrast():
+    """The per-system signs used in basis-drift attribution must reproduce D.
+
+    analyze_basis_sensitivity attributes drift to each system via D_SIGN. If
+    those signs disagreed with contrast(), the attribution would be wrong in a
+    way that is invisible in the output.
+    """
+    from scripts.analyze_basis_sensitivity import D_SIGN
+
+    low = {"WT_TMP": -0.156, "WT_4DTMP": -0.153, "L28R_TMP": -0.005, "L28R_4DTMP": -0.063}
+    high = {"WT_TMP": -0.138, "WT_4DTMP": -0.135, "L28R_TMP": -0.022, "L28R_4DTMP": -0.066}
+
+    attributed = sum(D_SIGN[s] * (high[s] - low[s]) for s in low)
+    direct = contrast(high) - contrast(low)
+    assert abs(attributed - direct) < 1e-12

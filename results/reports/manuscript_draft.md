@@ -46,6 +46,12 @@ The endpoint was evaluated once per distinct computational level, where a level 
 
 $D$ was negative at all four levels, spanning $0.0148$ Hartree ($9.3$ kcal/mol). The *direction* of the contrast is therefore robust to basis set and to the presence of NADPH point-charge embedding; the *magnitude* is not. The direction is consistent with the biological contrast observed in the Manna and Plesa studies.
 
+The magnitude is not converged with respect to basis set. $D$ decreases monotonically from $-0.0617$ Ha (sto-3g) to $-0.0555$ Ha (3-21g) to $-0.0469$ Ha (def2-SVP), a 24% reduction with no plateau, so the complete-basis value is undetermined and may be smaller still.
+
+Decomposing that drift by the sign with which each system enters $D$ shows that it originates entirely in one background. The two WT terms drift by $+0.0177$ Ha each and, entering with opposite signs, cancel to $-2 \times 10^{-6}$ Ha; the difference-in-differences construction behaves exactly as intended there. The whole net drift of $+0.0148$ Ha arises in the L28R pair and is dominated by L28R_TMP ($+0.0175$ Ha).
+
+L28R_TMP is also anomalous in two further respects: its interaction energy at the primary level ($-0.0048$ Ha) is roughly thirty times smaller than either WT system, and its sto-3g environment SCF required 23 cycles against 10-14 for every other component of every other system. This may reflect the genuine disruption of TMP binding that the study hypothesises, or a numerical artifact. These data do not distinguish the two, and the agreement with the hypothesis cannot itself be treated as evidence for the number. Independent re-runs of L28R_TMP are the highest-value next check.
+
 A previous version of this analysis reported a bootstrap 95% confidence interval of $[-0.0697, -0.0410]$ Hartree. That interval has been withdrawn. The files it resampled as replicates were identical re-runs of a single calculation rather than distinct structural models, so the interval reflected a duplication artifact rather than any physical or statistical uncertainty. The cause and the affected files are documented in `docs/LIMITATIONS.md` and `results/classical/_invalidated/`.
 
 The classical HF energies for the four systems were numerically consistent with the endpoint signal. In particular, the L28R background gave a markedly less stabilizing interaction for TMP relative to 4-DTMP, while the WT background showed a more negative interaction energy for both ligands. The resulting contrast is therefore driven by the change in the WT-to-L28R difference between the two ligands.
