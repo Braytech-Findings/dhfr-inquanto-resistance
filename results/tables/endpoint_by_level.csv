@@ -1,0 +1,6 @@
+tier,method,basis,nadph_embedding,D_hartree,systems_present,missing_systems,complete,role
+compact_primary,HF,sto-3g,True,-0.06166348658007337,4,,True,primary_pilot
+compact_primary,HF,3-21g,True,-0.05552562762841262,4,,True,sensitivity
+compact_primary,HF,def2-svp,True,-0.04688981911976953,4,,True,sensitivity
+compact_primary,HF,sto-3g,False,-0.056114836774440846,4,,True,sensitivity
+compact_primary,PBE0,def2-svp,True,,1,"L28R_4DTMP,L28R_TMP,WT_TMP",False,sensitivity

@@ -22,8 +22,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--system", default="WT_TMP")
     parser.add_argument("--shots-per-circuit", type=int, default=100)
-    parser.add_argument("--confirm-full-submit", action="store_true")
+    parser.add_argument(
+        "--confirm-full-submit",
+        action="store_true",
+        help=(
+            "Accepted but inert. No submission path exists, so this flag cannot "
+            "enable one. It is kept only so that existing invocations do not "
+            "fail with an argument error."
+        ),
+    )
     args = parser.parse_args()
+    if args.confirm_full_submit:
+        print(
+            "NOTE: --confirm-full-submit has no effect. This command has no "
+            "submission path; see the module docstring."
+        )
     checkpoint = (
         ROOT
         / "results/quantum/protocol_checkpoints"

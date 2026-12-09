@@ -24,29 +24,40 @@ system_summary <- classical_tbl %>%
   summarise(mean_energy = mean(interaction_energy_hartree, na.rm = TRUE), .groups = "drop") %>%
   mutate(system_id = factor(system_id, levels = c("WT_TMP", "WT_4DTMP", "L28R_TMP", "L28R_4DTMP")))
 
-# Figure 1: D contrast bar plot with 95% CI
-contrast_df <- data.frame(
-  label = "D contrast",
-  estimate = endpoint_json$estimate_hartree,
-  lower = endpoint_json$ci95_hartree[[1]],
-  upper = endpoint_json$ci95_hartree[[2]]
-)
+# Figure 1: D evaluated at each distinct computational level.
+#
+# This figure previously drew a single bar with a bootstrap 95% CI. That
+# interval has been withdrawn: it resampled duplicate result files as if they
+# were replicates (see docs/LIMITATIONS.md). There are no replicates at a fixed
+# level, so each level is now shown as its own point and the uncertainty shown
+# is the spread between them.
+levels_tbl <- read_csv(file.path(root, "results", "tables", "endpoint_by_level.csv"), show_col_types = FALSE) %>%
+  filter(complete) %>%
+  mutate(
+    level_label = sprintf("%s / %s / %s", method, basis, ifelse(nadph_embedding, "embed", "no embed")),
+    level_label = factor(level_label, levels = level_label[order(D_hartree)]),
+    is_primary = role == "primary_pilot"
+  )
 
-p1 <- ggplot(contrast_df, aes(x = label, y = estimate)) +
-  geom_col(fill = "#2563eb", alpha = 0.9, width = 0.65) +
-  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.15, color = "#0f172a", linewidth = 0.9) +
+range_lo <- endpoint_json$range_hartree[[1]]
+range_hi <- endpoint_json$range_hartree[[2]]
+
+p1 <- ggplot(levels_tbl, aes(x = level_label, y = D_hartree)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = range_lo, ymax = range_hi, fill = "#2563eb", alpha = 0.10) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "#111827") +
-  annotate("text", x = 1, y = contrast_df$estimate, label = sprintf("D = %.3f Hartree\n95%% CI [%.3f, %.3f]", contrast_df$estimate, contrast_df$lower, contrast_df$upper), vjust = -0.4, hjust = 0.5, size = 3.2) +
-  coord_cartesian(ylim = c(min(contrast_df$lower, -0.02) - 0.01, max(contrast_df$upper, 0.02) + 0.01)) +
+  geom_segment(aes(xend = level_label, y = 0, yend = D_hartree), color = "#94a3b8", linewidth = 0.5) +
+  geom_point(aes(shape = is_primary), color = "#2563eb", size = 3.6) +
+  scale_shape_manual(values = c("TRUE" = 17, "FALSE" = 16), labels = c("TRUE" = "primary pilot", "FALSE" = "sensitivity"), name = NULL) +
+  coord_flip(ylim = c(min(range_lo, -0.02) - 0.01, max(0.005, range_hi + 0.01))) +
   labs(
-    title = "Difference-in-differences endpoint D",
-    subtitle = "Negative values indicate stronger stabilization for 4-DTMP in the L28R background relative to TMP",
+    title = "Difference-in-differences endpoint D, by computational level",
+    subtitle = sprintf("Negative at all %d levels; shaded band is the spread (%.4f Ha), not a confidence interval", nrow(levels_tbl), endpoint_json$spread_hartree),
     x = "",
     y = expression("D (Hartree)"),
-    caption = "Endpoint from the prespecified classical interaction-energy workflow"
+    caption = "No replicates exist at a fixed level; see docs/LIMITATIONS.md"
   ) +
   theme_minimal(base_size = 13) +
-  theme(plot.title = element_text(face = "bold"), plot.subtitle = element_text(color = "#334155"), axis.text.x = element_blank(), axis.ticks.x = element_blank())
+  theme(plot.title = element_text(face = "bold"), plot.subtitle = element_text(color = "#334155"), legend.position = "bottom")
 
 # Figure 2: energy comparison by system
 p2 <- ggplot(system_summary, aes(x = system_id, y = mean_energy, fill = system_id)) +

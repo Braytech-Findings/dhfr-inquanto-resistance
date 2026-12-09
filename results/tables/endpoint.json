@@ -1,16 +1,18 @@
 {
   "endpoint": "D",
-  "estimate_hartree": -0.05504844252567412,
-  "ci95_hartree": [
-    -0.06942008649213428,
-    -0.04092730883212994
+  "definition": "(L28R_4DTMP - WT_4DTMP) - (L28R_TMP - WT_TMP)",
+  "units": "hartree",
+  "primary_level": "compact_primary/HF/sto-3g/True",
+  "primary_estimate_hartree": -0.06166348658007337,
+  "primary_status": "pilot_only",
+  "levels_evaluated": 4,
+  "range_hartree": [
+    -0.06166348658007337,
+    -0.04688981911976953
   ],
-  "system_means_hartree": {
-    "WT_4DTMP": -0.14833452296738864,
-    "WT_TMP": -0.15180872023222486,
-    "L28R_4DTMP": -0.06652541387603603,
-    "L28R_TMP": -0.014951168615198126
-  },
-  "bootstrap_samples": 10000,
-  "seed": 2026
+  "spread_hartree": 0.014773667460303841,
+  "all_levels_same_sign": true,
+  "uncertainty_note": "Range across distinct computational levels. This is a sensitivity spread, not a confidence interval; the study has no independent replicates at a fixed level.",
+  "duplicate_report": [],
+  "by_level_table": "results/tables/endpoint_by_level.csv"
 }

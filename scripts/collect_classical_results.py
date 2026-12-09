@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from analyze_endpoint import contrast
+from analyze_endpoint import contrast, find_duplicates
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "results/classical"
@@ -35,6 +35,19 @@ def main() -> None:
     frame = pd.DataFrame(rows)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(OUTPUT, index=False)
+    duplicates = find_duplicates(frame)
+    if duplicates:
+        print(
+            "WARNING: multiple files describe the same (system, tier, method, "
+            "basis, embedding) level. These are not replicates; the contrast "
+            "below silently keeps only the first of each.",
+        )
+        for entry in duplicates:
+            print(
+                f"  {entry['system_id']} {entry['level']}: "
+                f"{entry['file_count']} files, "
+                f"{entry['distinct_energies']} distinct energy value(s)"
+            )
     contrast_rows = []
     group_columns = ["tier", "method", "basis", "nadph_embedding"]
     for keys, group in frame.groupby(group_columns):

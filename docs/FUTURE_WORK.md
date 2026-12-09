@@ -1,5 +1,10 @@
 # Future work
 
+> Ordered, executable steps with prerequisites and expected outcomes are in
+> [RUNBOOK_COMPLETION.md](RUNBOOK_COMPLETION.md). Item 0, not listed below, is
+> to run the structural sensitivity tiers that were never computed — see
+> [LIMITATIONS.md](LIMITATIONS.md).
+
 1. Finish and archive the three-circuit optimized-prefix validation; then repeat the 57,600-shot experiment only if it adds reproducibility evidence.
 2. Increase shots and use independent samples to measure convergence.
 3. Build equivalent WT and resistant-mutant Hamiltonians and compare uncertainty-aware energy differences.

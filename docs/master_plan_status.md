@@ -2,6 +2,21 @@
 
 Audit date: 2026-07-15. Governing document: `DHFR_InQuanto_Master_Plan_2026-2027.pdf`, operating protocol v1.0.
 
+> **Correction, 2026-12-08.** The row below marking classical interaction-energy
+> screening as covering structural sensitivities was wrong. Those calculations
+> were never performed: the driver never passed the structural variant to the
+> calculation, so each "sensitivity" output was a duplicate of the primary run.
+> The endpoint's bootstrap confidence interval, derived from those duplicates,
+> has been withdrawn. See `docs/LIMITATIONS.md` for the defect and
+> `docs/RUNBOOK_COMPLETION.md` for the remaining work. Revised status:
+>
+> | Area | Revised status |
+> |---|---|
+> | Classical interaction-energy screening | Basis and embedding sensitivity complete (4 levels, all four systems). Structural sensitivity **not started** — three tiers defined but uncomputed. PBE0/def2-SVP complete for 1 of 4 systems. |
+> | Endpoint statistics | Re-derived as a per-level spread; D negative at all four levels, range -0.0469 to -0.0617 Ha. No confidence interval available. |
+> | Hamiltonian/VQE | WT_TMP only, noiseless H2-1LE. No quantum endpoint exists. |
+> | Nexus execution | Still prohibited; correctly so. |
+
 | Area | Status | Evidence / remaining gate |
 |---|---|---|
 | Repository skeleton and environment | Complete | README, environment.yml, configs, scripts, tests, CI |
