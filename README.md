@@ -225,19 +225,23 @@ Run commands from the repository root.
 
    Use `H2-Emulator` as the primary remote test and `H1-Emulator` as the supported fallback. Both are Nexus-hosted endpoints costed in simulation seconds. Do not use hardware-tier emulator names ending in `E` with the current SCSU organization access. The dry run does not submit a job.
 
-7. Assemble replicate interaction energies and compute the endpoint:
-
-   ```csv
-   system_id,replicate,interaction_energy_hartree
-   WT_TMP,1,-0.010
-   WT_4DTMP,1,-0.009
-   L28R_TMP,1,-0.008
-   L28R_4DTMP,1,-0.011
-   ```
+7. Collect the counterpoise results and compute the endpoint:
 
    ```bash
-   python scripts/analyze_endpoint.py results/tables/interaction_energies.csv
+   python scripts/collect_classical_results.py
+   python scripts/analyze_endpoint.py
    ```
+
+   `analyze_endpoint.py` reads `results/classical/*.json` directly and
+   evaluates `D` once per distinct level — (tier, method, basis, NADPH
+   embedding) — writing `results/tables/endpoint_by_level.csv`. Uncertainty is
+   reported as the spread across levels, not as a confidence interval.
+
+   The script **fails** if two result files describe the same level. That
+   guard exists because an earlier driver bug produced duplicate "sensitivity"
+   outputs that were then resampled as replicates; see
+   [LIMITATIONS.md](docs/LIMITATIONS.md). Do not bypass it with
+   `--allow-duplicates` without establishing why duplicates reappeared.
 
 ## Four-week decision gates
 

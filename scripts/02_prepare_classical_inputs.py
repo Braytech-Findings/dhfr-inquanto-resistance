@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""Create the classical calculation manifest from the processed structures."""
+"""Create the classical calculation manifest from the processed structures.
+
+DEPRECATED. The ``structure_suffix`` column this script derives from processed
+PDB filenames is no longer used to dispatch calculations. It was the vehicle
+for the duplication defect described in ``docs/LIMITATIONS.md``: the suffix
+named output files but never reached the geometry, so every structural
+"sensitivity" run repeated the primary calculation.
+
+``scripts/03_run_classical_calculations.py`` now iterates over the frozen tiers
+in ``configs/cluster_models.yaml`` instead. This script is retained only for
+inspecting which processed structures exist; do not use its output to drive
+calculations.
+"""
 
 from __future__ import annotations
 

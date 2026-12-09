@@ -24,12 +24,19 @@ Contributions via pull requests are welcome. The most useful contributions are r
    ```bash
    python scripts/01_prepare_complexes.py
    python scripts/build_qm_clusters.py
-   python scripts/02_prepare_classical_inputs.py
+   python scripts/03_run_classical_calculations.py --dry-run   # review the plan
    python scripts/03_run_classical_calculations.py
    python scripts/04_run_avas_and_vqe.py
    python scripts/05_collect_results.py
-   python scripts/analyze_endpoint.py results/tables/classical_interaction_energies.csv --output results/tables/endpoint.json
+   python scripts/collect_classical_results.py
+   python scripts/analyze_endpoint.py
    ```
+
+   `analyze_endpoint.py` takes no positional input: it reads
+   `results/classical/*.json` directly and evaluates the endpoint once per
+   distinct (tier, method, basis, embedding) level. It exits non-zero if two
+   files describe the same level. Treat that failure as a real defect rather
+   than passing `--allow-duplicates`; see [LIMITATIONS.md](docs/LIMITATIONS.md).
 
 4. Inspect the generated tables and reports under `results/tables` and `results/reports`.
 

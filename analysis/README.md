@@ -11,6 +11,6 @@ The script reads the result tables in `results/tables/` and the classical JSON f
 ## Figures produced
 
 1. `results/figures/publication_summary.png` and `.pdf` – a multi-panel publication summary figure.
-2. `results/figures/figure_1.png` / `.pdf` – the D contrast bar plot with 95% CI.
+2. `results/figures/figure_1.png` / `.pdf` – D at each distinct computational level, with the between-level spread shaded. Not a confidence interval; see [LIMITATIONS.md](../docs/LIMITATIONS.md).
 3. `results/figures/figure_2.png` / `.pdf` – the HF energy comparison across the four systems.
 4. `results/figures/figure_3.png` / `.pdf` – a robustness plot of the D contrast across sensitivity rows.
