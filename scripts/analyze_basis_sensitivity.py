@@ -146,8 +146,12 @@ def main() -> None:
                  "across levels, NOT a confidence interval.",
                  fontsize=7.5, color="#475569")
         args.figure_output.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(args.figure_output, dpi=200)
-        fig.savefig(args.figure_output.with_suffix(".pdf"))
+        # CreationDate is omitted so the outputs are byte-reproducible; a
+        # timestamp would make every regeneration show up as a spurious diff.
+        fig.savefig(args.figure_output, dpi=200, metadata={"Software": None})
+        fig.savefig(
+            args.figure_output.with_suffix(".pdf"), metadata={"CreationDate": None}
+        )
         print(f"\nWrote {args.figure_output.relative_to(ROOT)} and .pdf")
 
 
